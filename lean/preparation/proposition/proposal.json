@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple connected graph with adjacency matrix $A$, diagonal degree matrix $D$",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → ∀ v : V,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real symmetric matrix $M$, let $|M|=(MM^{\\mathsf{T}})^{1/2}$ be its positive semidefinite absolute value.",
+      "id": "matrix-absolute-value",
+      "lean_fragment": "noncomputable def GuerreroRemark6.matAbs {V : Type} [Fintype V] [DecidableEq V]\n    (M : Matrix V V ℝ) : Matrix V V ℝ :=\n  cfc (fun x : ℝ => |x|) M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the adjacency energy of a vertex $v$ by $E_G(v)=|A|_{vv}$",
+      "id": "adjacency-vertex-energy",
+      "lean_fragment": "noncomputable def GuerreroRemark6.vertexEnergy {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℝ :=\n  GuerreroRemark6.matAbs (G.adjMatrix ℝ) v v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At vertex $v$, the diagonal entry of $D^{-1/2}$ is $1/\\sqrt{d_v}$ for $d_v>0$ and is set to zero when $d_v=0$.",
+      "id": "inverse-degree-diagonal",
+      "lean_fragment": "noncomputable def GuerreroRemark6.degInvSqrt {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  Matrix.diagonal fun v => 1 / Real.sqrt (G.degree v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "diagonal degree matrix $D$ and normalized Laplacian $\\mathcal{L}=I-D^{-1/2}AD^{-1/2}$",
+      "id": "normalized-laplacian",
+      "lean_fragment": "noncomputable def GuerreroRemark6.normLap {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  1 - GuerreroRemark6.degInvSqrt G * G.adjMatrix ℝ * GuerreroRemark6.degInvSqrt G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its normalized Laplacian energy by $\\operatorname{LE}_G(v)=|\\mathcal{L}-I|_{vv}$",
+      "id": "normalized-vertex-energy",
+      "lean_fragment": "noncomputable def GuerreroRemark6.normLapVertexEnergy {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℝ :=\n  GuerreroRemark6.matAbs (GuerreroRemark6.normLap G - 1) v v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d_{\\min}$ and $d_{\\max}$ for the minimum and maximum vertex degrees of $G$.\n\nDoes every such graph satisfy\n$$\nd_{\\min}\\operatorname{LE}_G(v)\\le E_G(v)\\le d_{\\max}\\operatorname{LE}_G(v)\n$$\nfor every $v\\in V$?",
+      "id": "two-sided-degree-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → ∀ v : V,\n      (G.minDegree : ℝ) * GuerreroRemark6.normLapVertexEnergy G v ≤\n          GuerreroRemark6.vertexEnergy G v ∧\n        GuerreroRemark6.vertexEnergy G v ≤\n          (G.maxDegree : ℝ) * GuerreroRemark6.normLapVertexEnergy G v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5f079fcbd29f3960e51f77faa84f0a9c95187ac",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes both vertexwise inequalities for every vertex of every finite simple connected graph. The fixed TrureTuring declaration refutes the upper inequality at zero-based vertex 2 of the six-vertex path, settling the conjunction in the negative.",
+      "credit": "J. Guerrero states the conjecture in arXiv:2201.01252v1, Remark 6, p. 13, and proves the regular-graph identity in Lemma 5. Remark 6 attributes the graph-level result to Theorem 17 of Cavers, Fallat and Kirkland. TrureTuring supplies the formal refutation at the cited commit.",
+      "motivation": "A comparison between trace energies uses the minimum and maximum degrees of the whole graph. Remark 6 asks whether the same two factors also control each diagonal contribution.",
+      "statement": "Let $G=(V,E)$ be a finite simple connected graph with adjacency matrix $A$, diagonal degree matrix $D$ and normalized Laplacian $\\mathcal{L}=I-D^{-1/2}AD^{-1/2}$. For a real symmetric matrix $M$, let $|M|=(MM^{\\mathsf{T}})^{1/2}$ be its positive semidefinite absolute value. Define the adjacency energy of a vertex $v$ by $E_G(v)=|A|_{vv}$ and its normalized Laplacian energy by $\\operatorname{LE}_G(v)=|\\mathcal{L}-I|_{vv}$. Write $d_{\\min}$ and $d_{\\max}$ for the minimum and maximum vertex degrees of $G$.\n\nDoes every such graph satisfy\n$$\nd_{\\min}\\operatorname{LE}_G(v)\\le E_G(v)\\le d_{\\max}\\operatorname{LE}_G(v)\n$$\nfor every $v\\in V$?",
+      "title": "Guerrero’s conjecture on vertex energy and degree bounds (Remark 6)"
+    },
+    "zh": {
+      "contribution": "冻结目标要求每个有限简单连通图的每个顶点同时满足两条不等式。固定的 TrureTuring 声明在六顶点路径从零编号的顶点 2 处否证上界，从而否证双边猜想。",
+      "credit": "J. Guerrero 在 arXiv:2201.01252v1 第 13 页备注 6 提出猜想，在引理 5 证明正则图的顶点能量等式。备注将图级结论归于 Cavers、Fallat 和 Kirkland 的定理 17。引文固定提交中的形式化否证由 TrureTuring 提供。",
+      "motivation": "图的两种总能量可用最小和最大度数比较。Guerrero 在备注 6 问同一对度数因子是否也能界定每个顶点的能量贡献。",
+      "statement": "设 $G=(V,E)$ 是有限简单连通图，$A$ 为其邻接矩阵，$D$ 为对角度矩阵，$\\mathcal{L}=I-D^{-1/2}AD^{-1/2}$ 为归一化拉普拉斯矩阵。对实对称矩阵 $M$，以 $|M|=(MM^{\\mathsf{T}})^{1/2}$ 表示由半正定平方根定义的矩阵绝对值。顶点 $v$ 的邻接能量定义为 $E_G(v)=|A|_{vv}$，归一化拉普拉斯能量定义为 $\\operatorname{LE}_G(v)=|\\mathcal{L}-I|_{vv}$。记 $G$ 的最小和最大顶点度数为 $d_{\\min}$ 和 $d_{\\max}$。\n\n对每个这样的图和每个 $v\\in V$，下式是否成立？\n$$\nd_{\\min}\\operatorname{LE}_G(v)\\le E_G(v)\\le d_{\\max}\\operatorname{LE}_G(v)\n$$",
+      "title": "Guerrero 的顶点能量度数界猜想（备注 6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204437-CB7E-GuerreroVertexEnergyDegreeBounds",
+  "review_scope": {
+    "boundary_cases": "In a connected graph on at least two vertices every degree is positive. Lean totalizes the inverse square root to zero at degree zero. For a singleton the adjacency matrix is zero and the normalized Laplacian is the identity, so both energies and both bounds vanish.",
+    "correspondence": {
+      "conclusion": "The lower bound multiplies the normalized Laplacian vertex energy by the minimum degree and places the product below the adjacency vertex energy. The upper bound places the adjacency vertex energy below the corresponding maximum-degree product.",
+      "correspondence": "The normalized Laplacian and both energy expressions match the fixed source definitions. For real symmetric matrices, spectral absolute value agrees with the positive semidefinite square root of the product with the transpose. Lean represents the displayed chain as a conjunction.",
+      "definitions": "The definitions use real adjacency and diagonal degree matrices, the normalized Laplacian, and diagonal entries of the spectral matrix absolute values of the adjacency matrix and the normalized Laplacian shifted by the identity.",
+      "hypotheses": "The vertex type is finite and the graph is simple and connected. Decidable equality and decidable adjacency supply finite operations. Quantification over vertices follows the connectedness hypothesis.",
+      "reviewer": "site-review-hErss2oEToaPiua2Aga__vvX7FU4ooJKRtIJ8HDuHc8",
+      "scope": "Guerrero states the vertexwise conjecture and gives equality for regular graphs. Theorem 17 cited in the paper covers graph-wide trace energies. The fixed TrureTuring upper-bound counterexample decides the conjunction and leaves the universal lower bound undetermined by that declaration.",
+      "source_statement": "Guerrero, arXiv:2201.01252v1, §4.1, p. 13, Remark 6 conjectures both weak inequalities at every vertex. The finite simple connected graph setting and the energy definitions come from §§1, 2 and 4."
+    },
+    "dependencies": "The target imports Mathlib for matrix continuous functional calculus, simple graphs, and their adjacency matrices and degree operations. The TrureTuring citation supplies a separate disproof at its fixed revision.",
+    "domains": "The paper enumerates a finite vertex set. Lean uses a finite type, a SimpleGraph on that type, and real matrices with two vertex indices. All vertices and all finite simple connected graphs are covered up to relabeling.",
+    "nonvacuity": "The graph with two vertices joined by one edge satisfies the hypotheses and has a vertex of positive degree. The six-vertex path used in the cited refutation is another admissible graph.",
+    "preparer": "site-publication-d5f079fcbd29f3960e51f77faa84f0a9c95187ac",
+    "reviewer": "site-review-hErss2oEToaPiua2Aga__vvX7FU4ooJKRtIJ8HDuHc8",
+    "source_sha256": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c",
+    "target_digest": "d0e8ac435ef93038c07e8bf4d0bfbba910e5d8056f323bcafd5cdb751ba17664"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. Guerrero"
+    ],
+    "locator": "J. Guerrero, Laplacian Energies of Vertices, arXiv:2201.01252v1 (2022), §4.1, Remark 6 (Conjecture), p. 13.",
+    "path": "README.md",
+    "prior_credit": "Remark 6 attributes the graph-wide comparison to Theorem 17 of Cavers, Fallat and Kirkland. Guerrero’s Lemma 5 proves the vertex identity for regular graphs.",
+    "revision": "d5f079fcbd29f3960e51f77faa84f0a9c95187ac",
+    "sha256": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c"
+  },
+  "source_digest": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c",
+  "sources": {
+    "README.md": {
+      "sha256": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\n\n/-- Spectral absolute value of a real symmetric matrix. -/\nnoncomputable def GuerreroRemark6.matAbs {V : Type} [Fintype V] [DecidableEq V]\n    (M : Matrix V V ℝ) : Matrix V V ℝ :=\n  cfc (fun x : ℝ => |x|) M\n\n/-- Adjacency energy at a vertex. -/\nnoncomputable def GuerreroRemark6.vertexEnergy {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℝ :=\n  GuerreroRemark6.matAbs (G.adjMatrix ℝ) v v\n\n/-- Diagonal matrix of inverse square roots of vertex degrees. -/\nnoncomputable def GuerreroRemark6.degInvSqrt {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  Matrix.diagonal fun v => 1 / Real.sqrt (G.degree v)\n\n/-- The normalized Laplacian. -/\nnoncomputable def GuerreroRemark6.normLap {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=\n  1 - GuerreroRemark6.degInvSqrt G * G.adjMatrix ℝ * GuerreroRemark6.degInvSqrt G\n\n/-- Normalized Laplacian energy at a vertex. -/\nnoncomputable def GuerreroRemark6.normLapVertexEnergy {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℝ :=\n  GuerreroRemark6.matAbs (GuerreroRemark6.normLap G - 1) v v\n\n/-- Guerrero, arXiv:2201.01252v1, Remark 6, p. 13. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → ∀ v : V,\n      (G.minDegree : ℝ) * GuerreroRemark6.normLapVertexEnergy G v ≤\n          GuerreroRemark6.vertexEnergy G v ∧\n        GuerreroRemark6.vertexEnergy G v ≤\n          (G.maxDegree : ℝ) * GuerreroRemark6.normLapVertexEnergy G v\n",
+    "state": "preparing",
+    "target_digest": "d0e8ac435ef93038c07e8bf4d0bfbba910e5d8056f323bcafd5cdb751ba17664"
+  },
+  "target_id": "proposition"
+}
