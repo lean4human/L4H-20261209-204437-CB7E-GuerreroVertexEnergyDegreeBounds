@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204437-CB7E-GuerreroVertexEnergyDegreeBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple connected graph with adjacency matrix $A$, diagonal degree matrix $D$ and normalized Laplacian $\\mathcal{L}=I-D^{-1/2}AD^{-1/2}$. For a real symmetric matrix $M$, let $|M|=(MM^{\\mathsf{T}})^{1/2}$ be its positive semidefinite absolute value. Define the adjacency energy of a vertex $v$ by $E_G(v)=|A|_{vv}$ and its normalized Laplacian energy by $\\operatorname{LE}_G(v)=|\\mathcal{L}-I|_{vv}$. Write $d_{\\min}$ and $d_{\\max}$ for the minimum and maximum vertex degrees of $G$.\n\nDoes every such graph satisfy\n$$\nd_{\\min}\\operatorname{LE}_G(v)\\le E_G(v)\\le d_{\\max}\\operatorname{LE}_G(v)\n$$\nfor every $v\\in V$?",
+          "title": "Guerrero’s conjecture on vertex energy and degree bounds (Remark 6)",
+          "value": "The known comparison uses graph energies, which sum the diagonal contributions over all vertices. Guerrero asks whether the same degree factors bound the energy at each vertex."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单连通图，$A$ 为其邻接矩阵，$D$ 为对角度矩阵，$\\mathcal{L}=I-D^{-1/2}AD^{-1/2}$ 为归一化拉普拉斯矩阵。对实对称矩阵 $M$，以 $|M|=(MM^{\\mathsf{T}})^{1/2}$ 表示由半正定平方根定义的矩阵绝对值。顶点 $v$ 的邻接能量定义为 $E_G(v)=|A|_{vv}$，归一化拉普拉斯能量定义为 $\\operatorname{LE}_G(v)=|\\mathcal{L}-I|_{vv}$。记 $G$ 的最小和最大顶点度数为 $d_{\\min}$ 和 $d_{\\max}$。\n\n对每个这样的图和每个 $v\\in V$，下式是否成立？\n$$\nd_{\\min}\\operatorname{LE}_G(v)\\le E_G(v)\\le d_{\\max}\\operatorname{LE}_G(v)\n$$",
+          "title": "Guerrero 的顶点能量度数界猜想（备注 6）",
+          "value": "已知的图能量比较把各顶点的对角元贡献求和。Guerrero 问同样的度数因子能否分别给出每个顶点的能量上下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. Guerrero"
+        ],
+        "locator": "J. Guerrero, Laplacian Energies of Vertices, arXiv:2201.01252v1 (2022), §4.1, Remark 6 (Conjecture), p. 13.",
+        "path": "README.md",
+        "prior_credit": "Remark 6 attributes the graph-wide comparison to Theorem 17 of Cavers, Fallat and Kirkland. Guerrero’s Lemma 5 proves the vertex identity for regular graphs.",
+        "revision": "d5f079fcbd29f3960e51f77faa84f0a9c95187ac",
+        "sha256": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c"
+      },
+      "state": "preparing",
+      "target_digest": "d0e8ac435ef93038c07e8bf4d0bfbba910e5d8056f323bcafd5cdb751ba17664"
+    }
+  }
 }
