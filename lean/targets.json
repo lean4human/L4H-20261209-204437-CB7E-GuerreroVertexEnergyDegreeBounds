@@ -24,6 +24,30 @@
           "value": "已知的图能量比较把各顶点的对角元贡献求和。Guerrero 问同样的度数因子能否分别给出每个顶点的能量上下界。"
         }
       },
+      "review": {
+        "boundary_cases": "In a connected graph on at least two vertices every degree is positive. Lean totalizes the inverse square root to zero at degree zero. For a singleton the adjacency matrix is zero and the normalized Laplacian is the identity, so both energies and both bounds vanish.",
+        "correspondence": {
+          "conclusion": "The lower bound multiplies the normalized Laplacian vertex energy by the minimum degree and places the product below the adjacency vertex energy. The upper bound places the adjacency vertex energy below the corresponding maximum-degree product.",
+          "correspondence": "The normalized Laplacian and both energy expressions match the fixed source definitions. For real symmetric matrices, spectral absolute value agrees with the positive semidefinite square root of the product with the transpose. Lean represents the displayed chain as a conjunction.",
+          "definitions": "The definitions use real adjacency and diagonal degree matrices, the normalized Laplacian, and diagonal entries of the spectral matrix absolute values of the adjacency matrix and the normalized Laplacian shifted by the identity.",
+          "hypotheses": "The vertex type is finite and the graph is simple and connected. Decidable equality and decidable adjacency supply finite operations. Quantification over vertices follows the connectedness hypothesis.",
+          "reviewer": "site-review-hErss2oEToaPiua2Aga__vvX7FU4ooJKRtIJ8HDuHc8",
+          "scope": "Guerrero states the vertexwise conjecture and gives equality for regular graphs. Theorem 17 cited in the paper covers graph-wide trace energies. The fixed TrureTuring upper-bound counterexample decides the conjunction and leaves the universal lower bound undetermined by that declaration.",
+          "source_statement": "Guerrero, arXiv:2201.01252v1, §4.1, p. 13, Remark 6 conjectures both weak inequalities at every vertex. The finite simple connected graph setting and the energy definitions come from §§1, 2 and 4."
+        },
+        "dependencies": "The target imports Mathlib for matrix continuous functional calculus, simple graphs, and their adjacency matrices and degree operations. The TrureTuring citation supplies a separate disproof at its fixed revision.",
+        "domains": "The paper enumerates a finite vertex set. Lean uses a finite type, a SimpleGraph on that type, and real matrices with two vertex indices. All vertices and all finite simple connected graphs are covered up to relabeling.",
+        "evidence": {
+          "audit_sha256": "fd38ce4004bdd52cae7614fbe992a67b54860309d2ca31a1d5e7dd6a2f8e2ccc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29300d7a40131e1ad41329197294e8795d181a2ba7d6e90eb3b19c35000868a8"
+        },
+        "nonvacuity": "The graph with two vertices joined by one edge satisfies the hypotheses and has a vertex of positive degree. The six-vertex path used in the cited refutation is another admissible graph.",
+        "preparer": "site-publication-d5f079fcbd29f3960e51f77faa84f0a9c95187ac",
+        "reviewer": "site-review-hErss2oEToaPiua2Aga__vvX7FU4ooJKRtIJ8HDuHc8",
+        "source_sha256": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c",
+        "target_digest": "d0e8ac435ef93038c07e8bf4d0bfbba910e5d8056f323bcafd5cdb751ba17664"
+      },
       "source": {
         "authors": [
           "J. Guerrero"
@@ -34,7 +58,7 @@
         "revision": "d5f079fcbd29f3960e51f77faa84f0a9c95187ac",
         "sha256": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0e8ac435ef93038c07e8bf4d0bfbba910e5d8056f323bcafd5cdb751ba17664"
     }
   }
