@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The connectedness hypothesis gives a nonempty vertex set. For a one-vertex simple graph the degree is zero and the frozen convention gives a well-defined matrix.",
+      "clause": "graph-domain",
+      "conclusion": "The graph conditions apply to both inequalities at each vertex, as required by the standing conventions and the final universal phrase of Remark 6.",
+      "definitions": "SimpleGraph represents undirected loopless adjacency. Its real adjacency matrix has a one precisely at adjacent vertices. The degree diagonal is realized through its inverse square root.",
+      "dependencies": "Finiteness and finite adjacency are encoded with Fintype and DecidableRel. Mathlib supplies SimpleGraph, Connected, and the adjacency-matrix construction.",
+      "hypotheses": "Connectedness is the single graph hypothesis after the finite type and simple graph have been fixed. Decidable equality and adjacency are available on finite graphs.",
+      "nonvacuity": "A graph consisting of one edge and its two endpoints meets all graph hypotheses and has vertices to which the two inequalities apply.",
+      "quantifiers": "The proposition ranges over every finite vertex type and each simple graph on it, and then over every vertex when the graph is connected.",
+      "scope_and_credit": "Guerrero uses finite simple connected graphs in §1 and quantifies over all vertices in Remark 6. Lean retains that scope under arbitrary finite vertex labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue stays zero under both constructions. The zero matrix therefore has zero spectral absolute value, including on a singleton.",
+      "clause": "matrix-absolute-value",
+      "conclusion": "Taking the positive semidefinite square root and taking absolute values of the real eigenvalues give the same matrix on the inputs used by both energy definitions.",
+      "definitions": "The matrix absolute value uses the spectral application of scalar absolute value. For symmetric M its square is MMᵀ and it is positive semidefinite.",
+      "dependencies": "The Mathlib matrix continuous functional calculus cfc applies scalar real absolute value. Real transpose agrees with the adjoint in the paper on these matrices.",
+      "hypotheses": "Adjacency of a simple undirected graph gives a real symmetric matrix. The degree factors are real diagonals, so their product around adjacency and the shifted Laplacian are symmetric.",
+      "nonvacuity": "A single edge gives a symmetric adjacency matrix with eigenvalues 1 and −1, so the definition uses the absolute-value operation on a concrete nonzero matrix.",
+      "quantifiers": "The statement gives the absolute value for a real symmetric matrix. The target applies the definition to the adjacency matrix and to the shifted normalized Laplacian.",
+      "scope_and_credit": "The matrix absolute value is defined in Guerrero §1, and Proposition 1 in §2 explains its eigenvalue-based use for symmetric vertex-energy matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a singleton, the adjacency matrix and its spectral absolute value are zero, so the diagonal energy is zero.",
+      "clause": "adjacency-vertex-energy",
+      "conclusion": "The adjacency vertex energy is the middle term in the displayed chain and has the same value in both inequalities.",
+      "definitions": "The real adjacency matrix comes from G.adjMatrix ℝ. Applying matAbs and evaluating at v v yields exactly the diagonal entry of the full matrix absolute value.",
+      "dependencies": "The definition uses the Mathlib adjacency matrix and the frozen matAbs function. The paper identifies the diagonal linear functional on page 2.",
+      "hypotheses": "SimpleGraph gives symmetry of adjacency and finiteness gives a finite matrix. The final theorem also carries the source connectedness hypothesis.",
+      "nonvacuity": "At either endpoint of a single edge the adjacency matrix squares to the identity and the vertex energy equals one.",
+      "quantifiers": "At each vertex of the chosen graph, the two indices of the adjacency spectral absolute value are both that vertex.",
+      "scope_and_credit": "Guerrero recalls this adjacency vertex energy from reference [2] in §1 and uses it in the conjectured comparison in Remark 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree zero the square root is zero and real division by zero is totalized to zero in Lean. In a singleton the diagonal is therefore the zero matrix.",
+      "clause": "inverse-degree-diagonal",
+      "conclusion": "The resulting diagonal is the same factor on each side of the adjacency matrix in the normalized Laplacian expression.",
+      "definitions": "The degree is coerced to a real number before Real.sqrt. For positive degree the entry is its reciprocal square root, and the value at degree zero is zero.",
+      "dependencies": "The definition uses the Mathlib degree function, Matrix.diagonal, the real square root, and Lean real division.",
+      "hypotheses": "All degrees are positive in a connected graph with at least two vertices. The displayed branching supplies the degree-zero convention for the singleton case.",
+      "nonvacuity": "Both vertices of the single-edge graph have degree one. The inverse degree factor is the identity for this graph.",
+      "quantifiers": "Matrix.diagonal builds a matrix over the finite vertex type from the inverse square root of the natural degree at each vertex.",
+      "scope_and_credit": "Guerrero gives the inverse degree factors on p. 1. The frozen manuscript explicitly specifies the value at degree zero as a Lean convention for this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the singleton the inverse degree factor and the adjacency matrix are zero, so the normalized Laplacian is the identity under the stated convention.",
+      "clause": "normalized-laplacian",
+      "conclusion": "The expression has exactly the normalization and order of factors on p. 1 and supplies the matrix used in the normalized vertex energy.",
+      "definitions": "The definition subtracts the product of the inverse degree factor, real adjacency matrix, and the same inverse degree factor from the identity.",
+      "dependencies": "Matrix one is the identity matrix. The formula uses matrix subtraction and multiplication with the Mathlib adjacency matrix and the frozen degree factor.",
+      "hypotheses": "Simple undirected adjacency and the real degree diagonal make the normalized Laplacian symmetric on the graphs in the claim.",
+      "nonvacuity": "The single-edge graph has inverse degree factor equal to the identity and yields the explicit normalized Laplacian I minus A.",
+      "quantifiers": "The normalized Laplacian is computed once for each finite graph with vertex-indexed rows and columns.",
+      "scope_and_credit": "The normalized Laplacian is the degree-rescaled matrix defined in Guerrero §1 and used throughout §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the shifted normalized Laplacian is zero under the specified convention, giving zero normalized Laplacian vertex energy.",
+      "clause": "normalized-vertex-energy",
+      "conclusion": "The normalized Laplacian vertex energy is the factor multiplied by both graph degree extrema in the comparison.",
+      "definitions": "Guerrero applies the diagonal functional to the absolute value of the normalized Laplacian minus identity. Lean implements that functional with the indices v v.",
+      "dependencies": "The definition composes normLap, matrix subtraction of the identity, matAbs, and evaluation at matching vertex indices.",
+      "hypotheses": "The graph is simple and connected in the source and theorem. The symmetric real matrix supplied by normLap stays symmetric after subtracting the identity.",
+      "nonvacuity": "At the endpoints of a graph consisting of one edge, the shifted normalized Laplacian is minus adjacency and its spectral absolute value is the identity.",
+      "quantifiers": "The normalized Laplacian energy is evaluated at each vertex by taking its diagonal coordinate in the spectral absolute value of the shifted matrix.",
+      "scope_and_credit": "Guerrero defines this normalized vertex energy in §4 and invokes it explicitly in the degree comparison of Remark 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inequalities are weak, allowing equality in the regular case from Lemma 5. With the zero-degree convention both inequalities also hold with equality for a singleton.",
+      "clause": "two-sided-degree-comparison",
+      "conclusion": "Lean requires the minimum-degree product to be at most the adjacency energy and the adjacency energy to be at most the maximum-degree product, at the same vertex.",
+      "definitions": "The natural minDegree and maxDegree of the graph are coerced to real numbers. The energy at the chosen vertex is used with both extrema.",
+      "dependencies": "The conjunction uses the two frozen vertex-energy definitions, the natural minimum and maximum graph degrees cast to ℝ, and real weak order.",
+      "hypotheses": "The degree extrema are across the graph. The theorem carries finite simple connected graphs and uses the frozen inverse degree convention at zero.",
+      "nonvacuity": "A single edge satisfies the conditions and realizes equality. The connected six-vertex path satisfies the conditions and provides the cited failure of the upper inequality at index 2.",
+      "quantifiers": "The paper says for all vertices of each graph in its standing domain. Lean quantifies over every connected graph and every vertex before imposing the conjunction.",
+      "scope_and_credit": "Remark 6 conjectures the pointwise pair and credits the graph-level result to Cavers, Fallat and Kirkland. TrureTuring refutes the upper inequality and therefore the full pointwise conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29300d7a40131e1ad41329197294e8795d181a2ba7d6e90eb3b19c35000868a8",
+  "repository": "lean4human/L4H-20261209-204437-CB7E-GuerreroVertexEnergyDegreeBounds",
+  "reviewer_operation": "site-review-hErss2oEToaPiua2Aga__vvX7FU4ooJKRtIJ8HDuHc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Guerrero fixes finite simple connected graphs in §1, defines adjacency vertex energy there, and defines normalized Laplacian vertex energy in §4. The frozen manuscript retains those objects and asks for the two weak comparisons in Remark 6 at every vertex. The audit covers the graph and vertex domains, the matrix absolute value, the inverse degree factor with its stated zero convention, the normalized Laplacian, both diagonal energies, and both degree bounds with graph-wide extrema. The connected singleton contributes only zero equalities under the stated convention. The graph-wide theorem cited before the conjecture and the regular-graph equality provide context for the vertexwise claim.",
+  "source_digest": "fc1c91b28b0ab2d11d1712e93f38f1de39a12fb2955812fa423401619defbd7c",
+  "target_id": "proposition"
+}
